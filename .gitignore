@@ -1,0 +1,12 @@
+# Llaves privadas y secretos
+*.key
+*_key
+id_ed25519
+id_rsa
+*.pem
+
+# Estado de Vagrant y temporales de Ansible
+.vagrant/
+*.retry
+*.swp
+.DS_Store
