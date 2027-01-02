@@ -1,0 +1,26 @@
+---
+# roles/minimizar_superficie/tasks/main.yml
+# Minimización de superficie de ataque (CIS Ubuntu 22.04 LTS - Sección 2.2)
+
+- name: "CIS 2.2 - Purgar paquetes y clientes de servicios no esenciales o inseguros"
+  ansible.builtin.apt:
+    name: "{{ item }}"
+    state: absent
+    purge: true
+    autoremove: true
+    lock_timeout: "{{ apt_lock_timeout_segundos }}"
+  loop: "{{ paquetes_inseguros_cis }}"
+  tags:
+    - cis_2_2
+    - minimizacion
+    - hardening
+
+- name: "CIS 2.2 - Eliminar dependencias huérfanas residuales del gestor APT"
+  ansible.builtin.apt:
+    autoremove: true
+    purge: true
+    lock_timeout: "{{ apt_lock_timeout_segundos }}"
+  tags:
+    - cis_2_2
+    - minimizacion
+    - limpieza

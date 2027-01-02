@@ -1,0 +1,21 @@
+---
+# playbook.yml - Orquestador principal de remediación automática DevSecOps (UV)
+
+- name: "Remediación automática DevSecOps - Endurecimiento CIS Ubuntu 22.04 LTS"
+  hosts: servidores_uv
+  become: true
+  gather_facts: true
+
+  roles:
+    # Punto 1 (Tarjeta 08): Reducción de superficie de ataque (CIS Sección 2.2)
+    - role: minimizar_superficie
+      tags:
+        - cis_2_2
+        - minimizacion
+
+    # Punto 2 (Tarjeta 08): Bastionado SSH (CIS Sección 5.2)
+    # Descomentar cuando se cree el rol 01_bastionado_ssh:
+    # - role: 01_bastionado_ssh
+    #   tags:
+    #     - cis_5_2
+    #     - ssh

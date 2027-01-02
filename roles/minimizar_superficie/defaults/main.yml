@@ -1,0 +1,22 @@
+---
+# roles/minimizar_superficie/defaults/main.yml
+# Paquetes y clientes heredados a purgar (CIS Ubuntu 22.04 LTS - Sección 2.2 / 2.3)
+
+paquetes_inseguros_cis:
+  # Clientes de protocolos heredados en texto plano
+  - telnet                # Cliente Telnet sin cifrado
+  - rsh-client            # Cliente Remote Shell
+  - rsh-redone-client     # Implementación alternativa de RSH
+  - talk                  # Cliente de mensajería sin cifrado
+  - tftp                  # Cliente TFTP sin autenticación ni cifrado
+  - tftp-hpa              # Variante extendida de TFTP en Ubuntu 22.04
+
+  # Servicios y utilidades heredadas o no esenciales
+  - nis                   # Network Information Service (texto plano)
+  - ldap-utils            # Utilidades cliente LDAP innecesarias sin directorio
+  - rpcbind               # Mapeador de puertos RPC
+  - vsftpd                # Servidor FTP sin cifrado por defecto
+  - avahi-daemon          # Descubrimiento mDNS/DNS-SD innecesario en servidores
+
+# Espera máxima (segundos) si APT/DPKG está bloqueado en segundo plano
+apt_lock_timeout_segundos: 60
